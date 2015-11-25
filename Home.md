@@ -8,6 +8,11 @@ Here, I will explain my customization setup those are different from vanilla GNU
 #### Word joiner
 In a language like Korean, we do have a grammar named 'postposition' (or postposition particle).  For example, the statement "=ls= lists directory contents." translated to "=ls=는 디렉토리 내용을 나열합니다."  Note that "=xxxx=" form is to use verbatim font.  Due to the nature of `org` translate mark-ups, "=ls=" will be use verbatim font, but not "=ls=는".   The thing is, `org` cannot handle markup if the non-space character is followed by ending '='.  To overcome this, I added the word joiner character in `org-emphasis-regexp-components` in [_org.el](https://github.com/cinsk/emacs-scripts/blob/master/init/_sunrise.el#L576).  The [word joiner](https://en.wikipedia.org/wiki/Word_joiner) character has zero-width space which implies no line break on its position.   `C-c C-;` can insert the word joiner at point.  To solve the previous problem, type `= l s = C-c C-l 는`.  It looks exactly "=ls=는", but `org` can properly handle the verbatim markup.
 
+#### Zero Width Space
+In `org` mode, you cannot make verbatim markup for something like `="hello"=`.  To markup this, you need to insert Unicode zero width space character in the string so that it will be `=<!>"hello"<!>=` where `<!>` represents the zero width space character.  You can insert it with `C-c C-'`.
+
+
+
 #### insert links
 To insert links to the reference (e.g. manual pages, Javadoc APIs, RFC document, etc.), consider to use `C-c C-l'.   You can insert a conventional web URL, or, you may insert special links like:
 
