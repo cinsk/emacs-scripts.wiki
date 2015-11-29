@@ -2,6 +2,26 @@ Welcome to the emacs-scripts wiki!
 
 Here, I will explain my customization setup those are different from vanilla GNU emacs.
 
+## uinit
+The more customization you put in your init file, the more Emacs took time in startup.  Sometimes it takes more than 5 seconds in my personal experiences.  This is mostly due to inappropriate usage of `require`.  To measure the loading time, I wrote simple macro called `init/load`:
+
+    (init/load LISP-FILE BODY...)
+
+If the last expression in BODY returns non-nil, then load LISP-FILE in `$HOME/.emacs.d/init/`.  Then I put `uinit/summarize` in the end of the `$HOME/.emacs.d/init.el`, and it will create a buffer named `*uinit*` summarizing the time spent in each LISP-FILE.  The buffer provides simple binding, `C-n` or `n` for next-line, `C-p` or `p` for previous-line, and `<RET>` for visiting the file in the point.
+
+    0.00084  [okay] /Users/cinsk/.emacs.d/init/maven
+    0.00096  [okay] /Users/cinsk/.emacs.d/init/delete
+    0.00122  [okay] /Users/cinsk/.emacs.d/init/_latex
+    0.00175  [okay] /Users/cinsk/.emacs.d/init/_nxml
+    ...
+    0.00201  [okay] /Users/cinsk/.emacs.d/init/_clojure
+    0.55762  [okay] /Users/cinsk/.emacs.d/init/_org
+    0.59261  [okay] /Users/cinsk/.emacs.d/init/darwin
+    1.34193  [okay] /Users/cinsk/.emacs.d/init/ruby
+    --
+    4.88828  TOTAL
+
+
 ## Mode specific
 ### org
 
@@ -145,4 +165,3 @@ Suppose you typed "setoutputstream", and the point is in the middle of the word.
     setoutputstream
 
 Converting the first character to capital letter, and converting all to capital or lower case are easy.  The difficult one is, how to produce something like "setOutputStream".  There are many implementations that can provide this.  Analyzing the word for the phonetic component cannot help abbreviations like "setHTTPVersion".  One of the not-perfect, but reasonable solution will be, searching all buffers for that word, and use the case of that buffer.  If there are multiple choices, then `capitalize-word+` will give the next choices from the current one.
-
