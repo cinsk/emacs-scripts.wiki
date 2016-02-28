@@ -74,6 +74,13 @@ Bootstrap CSS is automatically enabled.
 
 `C-c C-d` or `M-x delete-chars-forward-with-syntax` will delete all characters from point until a character with different syntax element appears.  This will be very convenient, for example, if you want to delete all whitespaces until next non-whitespace characters.
 
+### ediff
+
+The official `ediff` provides so called wide display (`m` key), that modify the frame wide temporarily for the ediff session.  The idea is great, however, somewhat inconvenient.  It only update the `width` frame parameter, so that the resulting frame may not fit to the desktop screen.
+
+My tweak is, calculate the desired window/frame width for the ediff window (little bit better than vanilla's), and move the frame's `left` if the resulting frame will not fit to the desktop screen.  There is a variable, `cinsk/ediff-wide-display-policy` to control the movement policy.  It's value should be one of `left`, `right`, `center`, `maximize`, or `fullscreen`.  First three policy governs the position of `left` frame parameters.  If the policy is `left`, then it will try to preserve the `left` frame parameter as best as it could.  The rest two policies, `maximize` and `fullscreen` calls `toggle-frame-maximized` and `toggle-frame-fullscreen` respectively.
+
+If you're using desktop computer with more than two monitors with one logical desktop display, `left` will be probably best choice.  If you're using Mac with/without the external monitors, either `maximize` or `fullscreen` may suit you better.
 
 ## Home brewed modules
 ### vc-dirx
